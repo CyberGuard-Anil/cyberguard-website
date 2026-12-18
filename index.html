@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cyber Guard | Learn Ethical Hacking in Hindi with Anil Yadav</title>
+  <meta name="description" content="Cyber Guard teaches ethical hacking and cybersecurity in Hindi. 100K+ YouTube subscribers, Udemy courses by Anil Yadav (CEH, CPENT, PNPT), and a 3K-member Telegram community.">
+  <link rel="canonical" href="https://cyberguardhacker.com/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="/media/logo.png">
+  <link rel="apple-touch-icon" href="/media/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cyber Guard">
+  <meta property="og:title" content="Cyber Guard | Learn to hack. The legal way.">
+  <meta property="og:description" content="Ethical hacking and cybersecurity in Hindi. 100K+ subscribers. Courses, labs and a learner community by Anil Yadav.">
+  <meta property="og:url" content="https://cyberguardhacker.com/">
+  <meta property="og:image" content="https://cyberguardhacker.com/media/cover-wide.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cyberguardhacker.com/#org",
+        "name": "Cyber Guard",
+        "url": "https://cyberguardhacker.com/",
+        "logo": "https://cyberguardhacker.com/media/logo.png",
+        "founder": { "@id": "https://cyberguardhacker.com/#anil" },
+        "sameAs": [
+          "https://www.youtube.com/@nrcyberguard",
+          "https://t.me/nrcyberguard",
+          "https://www.udemy.com/user/cyber-guard-2/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://cyberguardhacker.com/#anil",
+        "name": "Anil Kumar Yadav",
+        "alternateName": "Anil Yadav",
+        "jobTitle": "Ethical Hacker and Cybersecurity Instructor",
+        "worksFor": { "@id": "https://cyberguardhacker.com/#org" },
+        "sameAs": [
+          "https://www.linkedin.com/in/anil-yadav-cg",
+          "https://github.com/CyberGuard-Anil",
+          "https://www.instagram.com/nrcyberguard",
+          "https://tryhackme.com/p/YadivansAnil",
+          "https://www.udemy.com/user/cyber-guard-2/"
+        ]
+      },
+      {
+        "@type": "Course",
+        "name": "Complete Ethical Hacking Course For Beginners in Hindi",
+        "description": "Learn Ethical Hacking, Cyber Security, Linux, Scanning, Metasploit, Privilege Escalation and OSCP prep, in Hindi.",
+        "url": "https://www.udemy.com/course/complete-ethical-hacking-course-for-beginners-in-hindi/",
+        "inLanguage": "hi",
+        "provider": { "@type": "Organization", "name": "Udemy", "sameAs": "https://www.udemy.com" }
+      },
+      {
+        "@type": "Course",
+        "name": "Dark Web Complete Course For Beginners",
+        "description": "A beginner's guide to dark web safety, tools and best practices.",
+        "url": "https://www.udemy.com/course/dark-web-complete-mastery-course-for-beginners/",
+        "provider": { "@type": "Organization", "name": "Udemy", "sameAs": "https://www.udemy.com" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!--
+  ┌──────────────────────────────────────────────────────────────┐
+  │  You opened the source. Good instinct, that's recon.         │
+  │  Fragment 1/2 :: Q0d7djEzd19zMHVyYzNf                        │
+  │  Fragment 2/2 hides where developers like to talk to themselves. │
+  └──────────────────────────────────────────────────────────────┘
+-->
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Cyber Guard home">
+      <img src="/media/logo.png" alt="" width="34" height="34">
+      <span class="brand-word">CYBER<em>GUARD</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#chain">What you'll learn</a>
+      <a href="#courses">Courses</a>
+      <a href="#skill" class="nav-hot">Skill check</a>
+      <a href="#operator">About</a>
+      <a href="#terminal">Puzzle</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/919118098437?text=Hi%20Cyber%20Guard%2C%20I%20found%20you%20on%20cyberguardhacker.com" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <span class="cta-t">WhatsApp</span>
+    </a>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#chain"><i>01</i>What you'll learn</a>
+    <a href="#courses"><i>02</i>Courses</a>
+    <a href="#skill"><i>03</i>Skill check</a>
+    <a href="#operator"><i>04</i>About</a>
+    <a href="#terminal"><i>05</i>Puzzle</a>
+    <a href="#contact"><i>06</i>Contact</a>
+    <a class="menu-wa" href="https://wa.me/919118098437?text=Hi%20Cyber%20Guard%2C%20I%20found%20you%20on%20cyberguardhacker.com" target="_blank" rel="noopener"><i>↗</i>WhatsApp</a>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" data-shape="0">
+      <div class="hero-top mono">
+        <span>ETHICAL HACKING &amp; CYBERSECURITY IN HINDI</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line"><span class="word" data-split>Learn</span> <span class="word" data-split>to</span> <span class="word" data-split>hack.</span></span>
+        <span class="line outline"><span class="word" data-split>The</span> <span class="word" data-split>legal</span> <span class="word" data-split>way.</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-hi" lang="hi">सिर्फ इंटरनेट चलाना नहीं, डिजिटल दुनिया को समझना भी सीखो।</p>
+        <p class="hero-sub">Hands-on hacking tutorials in Hindi by <b>Anil Yadav</b>. Real tools, real labs, and always on the right side of the law.</p>
+        <div class="hero-ctas">
+          <a href="#courses" class="btn btn-primary"><span>Start learning</span><i>→</i></a>
+          <a href="https://www.youtube.com/@nrcyberguard?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-ghost"><span class="yt"></span><span>Subscribe on YouTube</span></a>
+        </div>
+      </div>
+      <div class="hero-ticker mono" aria-label="Channel stats">
+        <div><b data-count="100" data-suffix="K+" data-subs>0</b><span>subscribers</span></div>
+        <div><b data-count="2000" data-format="comma" data-suffix="+">0</b><span>Udemy learners</span></div>
+        <div><b data-count="3" data-suffix="K">0</b><span>on Telegram</span></div>
+      </div>
+      <div class="scroll-hint mono"><span>scroll</span><i></i></div>
+    </section>
+
+    <!-- SIGNAL -->
+    <section class="signal" data-shape="1">
+      <div class="sec-head mono"><span>The channel</span><span class="rule"></span><span>Numbers from YouTube</span></div>
+      <p class="manifesto" data-words>Cyber Guard teaches India's next generation of security learners in the language they think in. Hands-on Hindi tutorials on mobile security, web app testing and networking, built for students who want to know how attacks really work, and how to stop them.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="100" data-suffix="K+" data-subs>0</b><span>YouTube subscribers</span><i id="subsNote">and growing every day</i></div>
+        <div class="stat"><b data-count="5.1" data-dec="1" data-suffix="M+">0</b><span>channel views</span><i>Lifetime, all videos</i></div>
+        <div class="stat"><b data-count="185" data-suffix="K+">0</b><span>hours of watch time</span><i>People actually watch it</i></div>
+        <div class="stat"><b data-count="7" data-suffix="–8">0</b><span>new tutorials a month</span><i>In Hindi, every one</i></div>
+      </div>
+    </section>
+
+    <!-- KILL CHAIN -->
+    <section class="chain" id="chain" data-shape="2">
+      <div class="chain-sticky">
+        <div class="sec-head mono"><span>What you'll learn</span><span class="rule"></span><span>One practice lab, five steps</span></div>
+        <div class="chain-grid">
+          <div class="chain-left">
+            <div class="chain-index mono"><span id="chainNum">01</span><span>/05</span></div>
+            <h2 class="chain-title" id="chainTitle">Recon</h2>
+            <p class="chain-text" id="chainText">Map the target before you touch it. Domains, people, exposed services. Most hacks are won here.</p>
+            <ol class="chain-steps mono" id="chainSteps">
+              <li class="on">Recon</li><li>Scanning</li><li>Exploitation</li><li>Privilege escalation</li><li>Defence</li>
+            </ol>
+          </div>
+          <div class="term-win chain-term">
+            <div class="term-bar mono"><i></i><i></i><i></i><span>student@cyberguard-lab: ~</span></div>
+            <pre class="term-out mono" id="chainTerm"></pre>
+          </div>
+        </div>
+        <p class="chain-foot mono">Every target above is a practice lab you own. That's how every Cyber Guard course works.</p>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="courses" id="courses" data-shape="3">
+      <div class="sec-head mono"><span>Courses</span><span class="rule"></span><span>On Udemy</span></div>
+      <h2 class="big-title"><span>Two courses.</span><br><span class="dim">Start from zero.</span></h2>
+      <div class="course-grid">
+        <a class="course" href="https://www.udemy.com/course/complete-ethical-hacking-course-for-beginners-in-hindi/" target="_blank" rel="noopener" data-tilt>
+          <div class="course-glare"></div>
+          <div class="course-top mono"><span>Course 1</span><span>HINDI · BEGINNER</span></div>
+          <div class="course-art art-term" aria-hidden="true"><div class="mini-bar"><i></i><i></i><i></i><span>kali@lab</span></div><pre class="mini-term" data-miniterm></pre></div>
+          <h3>Complete Ethical Hacking Course For Beginners in Hindi</h3>
+          <p>Linux, scanning, Metasploit, privilege escalation and OSCP prep, explained from zero in Hindi.</p>
+          <div class="course-tags mono"><span>Linux</span><span>Nmap</span><span>Metasploit</span><span>PrivEsc</span></div>
+          <div class="course-foot mono"><span class="stars" data-r="4.1">★★★★★</span><b>4.1</b><span>52 ratings</span><span class="go">Enroll on Udemy →</span></div>
+        </a>
+        <a class="course" href="https://www.udemy.com/course/dark-web-complete-mastery-course-for-beginners/" target="_blank" rel="noopener" data-tilt>
+          <div class="course-glare"></div>
+          <div class="course-top mono"><span>Course 2</span><span>BEGINNER · HIGHEST RATED</span></div>
+          <div class="course-art art-onion" aria-hidden="true">
+            <svg viewBox="0 0 420 190" class="onion-svg">
+              <g class="rings"><circle cx="338" cy="95" r="20"/><circle cx="338" cy="95" r="20"/><circle cx="338" cy="95" r="20"/></g>
+              <circle class="core" cx="338" cy="95" r="16"/>
+              <path id="torPath" class="circuit" d="M46 98 C 86 40, 128 40, 160 66 S 214 154, 252 126 S 300 82, 322 95"/>
+              <g class="nodes"><circle cx="46" cy="98" r="6"/><circle cx="160" cy="66" r="6"/><circle cx="252" cy="126" r="6"/></g>
+              <g class="labels"><text x="46" y="128">YOU</text><text x="160" y="46">GUARD</text><text x="252" y="156">MIDDLE</text><text x="338" y="148">.ONION</text></g>
+              <circle class="packet" r="4.5"><animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto"><mpath href="#torPath"/></animateMotion></circle>
+            </svg>
+          </div>
+          <h3>Dark Web Complete Course For Beginners</h3>
+          <p>Navigate the hidden web safely. Tools, threats and best practices, without putting yourself at risk.</p>
+          <div class="course-tags mono"><span>Tor</span><span>OPSEC</span><span>Privacy</span><span>Safety</span></div>
+          <div class="course-foot mono"><span class="stars" data-r="4.4">★★★★★</span><b>4.4</b><span>142 ratings</span><span class="go">Enroll on Udemy →</span></div>
+        </a>
+      </div>
+      <div class="course-meta mono"><span><b>2,000+</b> learners</span><span><b>194</b> reviews</span><span><b>4.4</b> instructor rating</span><a href="https://www.udemy.com/user/cyber-guard-2/" target="_blank" rel="noopener">All courses on Udemy ↗</a></div>
+    </section>
+
+    <!-- TRACKS -->
+    <section class="tracks" data-shape="3">
+      <div class="sec-head mono"><span>On YouTube</span><span class="rule"></span><span>Free, in Hindi</span></div>
+      <ul class="track-list">
+        <li><a href="https://www.youtube.com/@nrcyberguard/search?query=termux" target="_blank" rel="noopener"><i class="mono">01</i><span class="t">Termux &amp; mobile security</span><span class="d">Full Hindi courses for learning security on Android.</span><b class="w mono">Watch ↗</b></a></li>
+        <li><a href="https://www.youtube.com/@nrcyberguard/search?query=burp%20suite" target="_blank" rel="noopener"><i class="mono">02</i><span class="t">Web app testing</span><span class="d">Burp Suite, brute-force protection, proxies and scanners.</span><b class="w mono">Watch ↗</b></a></li>
+        <li><a href="https://www.youtube.com/@nrcyberguard/search?query=networking" target="_blank" rel="noopener"><i class="mono">03</i><span class="t">Networking &amp; OSINT</span><span class="d">Networking basics and how information leaks online.</span><b class="w mono">Watch ↗</b></a></li>
+        <li><a href="https://www.youtube.com/@nrcyberguard/search?query=account%20safety" target="_blank" rel="noopener"><i class="mono">04</i><span class="t">Account &amp; phone safety</span><span class="d">How attacks on you work, and how to stop them.</span><b class="w mono">Watch ↗</b></a></li>
+        <li><a href="https://www.youtube.com/@nrcyberguard/search?query=gadgets" target="_blank" rel="noopener"><i class="mono">05</i><span class="t">Tools &amp; gadgets</span><span class="d">Honest reviews of security hardware and software.</span><b class="w mono">Watch ↗</b></a></li>
+      </ul>
+      <div class="marquee mono" aria-hidden="true"><div class="marquee-track">
+        <span>NMAP</span><span>BURP SUITE</span><span>METASPLOIT</span><span>WIRESHARK</span><span>TERMUX</span><span>KALI LINUX</span><span>SQLMAP</span><span>HYDRA</span><span>JOHN THE RIPPER</span><span>GOBUSTER</span><span>TOR</span><span>OSINT</span>
+        <span>NMAP</span><span>BURP SUITE</span><span>METASPLOIT</span><span>WIRESHARK</span><span>TERMUX</span><span>KALI LINUX</span><span>SQLMAP</span><span>HYDRA</span><span>JOHN THE RIPPER</span><span>GOBUSTER</span><span>TOR</span><span>OSINT</span>
+      </div></div>
+    </section>
+
+    <!-- SKILL CHECK -->
+    <section class="skill" id="skill" data-shape="1">
+      <div class="sec-head mono"><span>Skill check</span><span class="rule"></span><span>One life. No Googling.</span></div>
+      <div class="sk-layout">
+        <div class="sk-copy">
+          <h2 class="big-title"><span>Think you're</span><br><span class="dim">a hacker?</span></h2>
+          <p>Five levels, from script kiddie to elite. One wrong answer and you get roasted, with a meme to prove it.</p>
+          <ol class="sk-ladder mono" aria-label="Levels">
+            <li data-lv="5"><i>05</i>Elite · 1337</li>
+            <li data-lv="4"><i>04</i>Red Teamer</li>
+            <li data-lv="3"><i>03</i>Junior Pentester</li>
+            <li data-lv="2"><i>02</i>Beg Bounty Hunter</li>
+            <li data-lv="1"><i>01</i>Copy-Paste Hacker</li>
+            <li data-lv="0"><i>00</i>Script Kiddie</li>
+          </ol>
+        </div>
+        <div class="sk-panel" id="skPanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- OPERATOR -->
+    <section class="operator" id="operator" data-shape="1">
+      <div class="sec-head mono"><span>About</span><span class="rule"></span><span>The person behind Cyber Guard</span></div>
+      <div class="dossier">
+        <div class="idcard-wrap">
+          <div class="idcard" data-tilt>
+            <div class="id-top"><img src="/media/logo.png" alt="" width="30" height="30"><span class="mono">Cyber Guard<br><b>Founder</b></span></div>
+            <div class="photo-frame id-photo">
+              <img src="/media/anil.jpg" alt="Anil Yadav, founder of Cyber Guard" loading="lazy" id="anilPhoto">
+              <span class="photo-fallback mono" aria-hidden="true">AY</span>
+            </div>
+            <div class="id-name">Anil Kumar<br>Yadav</div>
+            <dl class="id-grid mono">
+              <div><dt>Teaches</dt><dd>In Hindi</dd></div>
+              <div><dt>YouTube</dt><dd>100K+</dd></div>
+              <div><dt>Udemy</dt><dd>2,000+ learners</dd></div>
+              <div><dt>Telegram</dt><dd>3K members</dd></div>
+            </dl>
+          </div>
+        </div>
+        <dl class="file">
+          <div><dt class="mono">Name</dt><dd>Anil Kumar Yadav</dd></div>
+          <div><dt class="mono">Runs</dt><dd>Cyber Guard, on YouTube, Udemy and Telegram</dd></div>
+          <div><dt class="mono">Work</dt><dd>Ethical hacker · Penetration tester · Instructor</dd></div>
+          <div><dt class="mono">Tools he built</dt><dd><div class="arsenal">
+            <span class="tool feat"><small class="mono">Featured build</small><em>NullTraceAI</em></span>
+            <span class="tool"><small class="mono">Tool</small><em>CyberHash</em></span>
+            <span class="tool"><small class="mono">CLI</small><em>BugBounty-Tips-CLI</em></span>
+            <span class="tool"><small class="mono">Framework</small><em>Bug bounty recon</em></span>
+          </div><a class="tools-wa mono" href="https://wa.me/919118098437?text=Hi%20Cyber%20Guard%2C%20I%20want%20to%20know%20about%20your%20hacking%20tools%20(found%20you%20on%20cyberguardhacker.com)" target="_blank" rel="noopener"><span class="dot"></span>Contact for hacking tools<i>↗</i></a></dd></div>
+          <div><dt class="mono">Worked with</dt><dd>PortSwigger · HackerDNA · JOPDF</dd></div>
+        </dl>
+      </div>
+      <div class="op-links mono">
+        <a href="https://github.com/CyberGuard-Anil" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/anil-yadav-cg" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://tryhackme.com/p/YadivansAnil" target="_blank" rel="noopener">TryHackMe ↗</a>
+      </div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section class="terminal" id="terminal" data-shape="2">
+      <div class="sec-head mono"><span>Puzzle</span><span class="rule"></span><span>A flag is hidden on this site</span></div>
+      <div class="term-layout">
+        <div class="term-copy">
+          <h2 class="big-title"><span>Find the</span><br><span class="dim">hidden flag.</span></h2>
+          <p>This shell is live. Type <code>help</code> to look around. There's a flag hidden on this website. Find it, then <code>submit</code> it here.</p>
+        </div>
+        <div class="term-win shell" id="shell">
+          <div class="term-bar mono"><i></i><i></i><i></i><span>guest@cyberguard: ~</span></div>
+          <div class="shell-body mono" id="shellBody" tabindex="0" data-lenis-prevent>
+            <div id="shellOut"></div>
+            <label class="shell-line"><span class="ps">guest@cyberguard:~$</span><input id="shellIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-shape="4">
+      <div class="contact-inner">
+        <div class="sec-head mono"><span>Contact</span><span class="rule"></span><span>Students · Brands · Training</span></div>
+        <div class="contact-spacer"></div>
+        <div class="contact-grid">
+          <div class="wa-col">
+          <a class="wa" href="https://wa.me/919118098437?text=Hi%20Cyber%20Guard%2C%20I%20found%20you%20on%20cyberguardhacker.com" target="_blank" rel="noopener">
+            <span class="mono">Fastest reply</span>
+            <b>Message on WhatsApp</b>
+            <span class="mono num">+91 91180 98437 →</span>
+          </a>
+          <a class="wa-tools" href="https://wa.me/919118098437?text=Hi%20Cyber%20Guard%2C%20I%20want%20to%20know%20about%20your%20hacking%20tools%20(found%20you%20on%20cyberguardhacker.com)" target="_blank" rel="noopener">
+            <span class="mono">Tools &amp; scripts</span>
+            <b>Contact for hacking tools</b>
+            <i class="mono">WhatsApp ↗</i>
+          </a>
+          </div>
+          <div class="channels mono">
+            <a href="https://www.youtube.com/@nrcyberguard" target="_blank" rel="noopener"><span>YouTube</span><span>@nrcyberguard</span></a>
+            <a href="https://t.me/nrcyberguard" target="_blank" rel="noopener"><span>Telegram</span><span>t.me/nrcyberguard</span></a>
+            <a href="https://www.instagram.com/nrcyberguard" target="_blank" rel="noopener"><span>Instagram</span><span>@nrcyberguard</span></a>
+            <a href="https://www.linkedin.com/in/anil-yadav-cg" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/anil-yadav-cg</span></a>
+            <a href="#contact" class="mail-reveal" data-mail-reveal data-subject="Partnership with Cyber Guard"><span>Email</span><span data-mail-text>Tap to reveal ✉</span></a>
+          </div>
+        </div>
+      </div>
+      <footer class="foot mono">
+        <p class="legal">Everything on Cyber Guard is for education and authorised testing only. Attacking systems you don't own or don't have written permission to test is illegal.</p>
+        <div class="foot-row"><span>© 2026 Cyber Guard</span><span>cyberguardhacker.com</span><a href="#top">Back to top ↑</a></div>
+      </footer>
+    </section>
+  </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
