@@ -7,6 +7,8 @@ import { initSkillCheck } from './skillcheck.js';
 import { initMailReveal } from './mail.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: don't recalculate every scroll animation when the address bar slides in/out.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

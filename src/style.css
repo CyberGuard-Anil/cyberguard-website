@@ -553,3 +553,15 @@ section { position: relative; padding: 0 var(--pad); }
 .tools-wa .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 10px var(--wa); }
 .tools-wa i { font-style: normal; color: var(--wa); }
 .tools-wa:hover { background: rgba(37,211,102,.16); border-color: var(--wa); }
+
+/* Phones: no animated grain layer and no live blur behind panels. Both force the
+   browser to recomposite over the moving 3D canvas every frame. The panels get a
+   more solid background instead, so they look the same. */
+@media (max-width: 820px), (pointer: coarse) {
+  .grain { display: none; }
+  .btn-ghost, .term-win, .course, .sk-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .btn-ghost { background: rgba(4, 10, 20, .6); }
+  .term-win { background: rgba(4, 10, 20, .94); }
+  .course { background: linear-gradient(160deg, rgba(10,20,36,.95), rgba(3,7,14,.97)); }
+  .sk-panel { background: linear-gradient(160deg, rgba(10,20,36,.96), rgba(3,7,14,.98)); }
+}

@@ -439,9 +439,12 @@ const LensShader = {
 
 // ── Scene ────────────────────────────────────────────────────────────
 export function createScene(canvas, opts = {}) {
-  const N = isMobile ? 12000 : 24000;
+  // Phones: 1x pixel ratio everywhere and fewer particles. The 3D is a soft
+  // glowing background, so the lower resolution isn't visible, but the GPU
+  // does roughly half the work.
+  const N = isMobile ? 10000 : 24000;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  const pr = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 1.75);
+  const pr = isMobile ? 1 : Math.min(window.devicePixelRatio, 1.75);
   renderer.setPixelRatio(pr);
   renderer.setClearColor(0x000000, 1); // pure black: the lens pass applies sRGB itself
 
@@ -460,7 +463,7 @@ export function createScene(canvas, opts = {}) {
 
   const uniforms = {
     uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 1 },
-    uTime: { value: 0 }, uSize: { value: isMobile ? 5.2 : 4.6 }, uPR: { value: pr },
+    uTime: { value: 0 }, uSize: { value: isMobile ? 6.4 : 4.6 }, uPR: { value: isMobile ? 1 : Math.min(pr, 1.5) },
     uAlert: { value: 0 }, uSpread: { value: 0 },
     uMouse: { value: new THREE.Vector3(99, 99, 0) },
     uCyan: { value: new THREE.Color('#5aa8ff') }, uWhite: { value: new THREE.Color('#eef5ff') }, uRed: { value: new THREE.Color('#ff2e3b') },
@@ -487,7 +490,12 @@ export function createScene(canvas, opts = {}) {
   const composer = new EffectComposer(renderer);
   composer.setPixelRatio(isMobile ? 1 : Math.min(pr, 1.5));
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), isMobile ? 0.65 : 0.8, 0.4, 0.18);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), isMobile ? 0.7 : 0.8, 0.4, 0.18);
+  if (isMobile) {
+    // glow is blurry anyway: compute it at half size on phones (a quarter of the pixels)
+    const bloomSize = bloom.setSize.bind(bloom);
+    bloom.setSize = (w, h) => bloomSize(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(h / 2)));
+  }
   composer.addPass(bloom);
   const lens = new ShaderPass(LensShader);
   composer.addPass(lens);
@@ -514,8 +522,13 @@ export function createScene(canvas, opts = {}) {
   let glitchV = 0;
   function glitch(a = 1) { glitchV = Math.max(glitchV, a); }
 
+  // Sized from the canvas's CSS box (100vh = the large viewport on phones), so
+  // the address bar sliding in and out while scrolling doesn't trigger a costly rebuild.
+  let viewW = 0, viewH = 0;
   function resize() {
-    const w = window.innerWidth, h = window.innerHeight;
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    if (w === viewW && h === viewH) return;
+    viewW = w; viewH = h;
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
     camera.aspect = w / h;
@@ -536,10 +549,18 @@ export function createScene(canvas, opts = {}) {
   let running = true;
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { clock.getDelta(); loop(); } });
 
+  // Safety net for slow phones: if frames keep taking longer than ~28 ms, turn the glow off.
+  let slowFrames = 0, sampled = 0;
   function loop() {
     if (!running) return;
     requestAnimationFrame(loop);
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const rawDt = clock.getDelta();
+    const dt = Math.min(rawDt, 0.05);
+    if (isMobile && bloom.enabled && sampled < 600) {
+      sampled++;
+      slowFrames = rawDt > 0.028 && rawDt < 0.5 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (slowFrames > 45) bloom.enabled = false;
+    }
     const t = clock.elapsedTime;
     uniforms.uTime.value = t;
     lens.uniforms.uTime.value = t;
@@ -579,7 +600,7 @@ export function createScene(canvas, opts = {}) {
   loop();
 
   // world units per CSS pixel at the target plane, for scroll-locked motion
-  const unitsPerPx = () => (2 * state.camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / window.innerHeight;
+  const unitsPerPx = () => (2 * state.camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / (viewH || window.innerHeight);
 
   return { state, setShape, glitch, uniforms, composer, bloom, lens, renderer, unitsPerPx };
 }
