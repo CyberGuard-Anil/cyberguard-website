@@ -10,43 +10,43 @@ const MONO = '"JetBrains Mono Variable", Consolas, monospace';
 // t: nope | brain | buttons | expect | classic (mood: clown, sweat, cry, cool)
 export const ROASTS = [
   [ // 0 · Script Kiddie
-    { t: 'nope', no: 'Learning networking basics', yes: 'Downloading "Instagram Hacker Pro 2026 (free)"' },
-    { t: 'classic', mood: 'clown', top: 'Installed Kali', bottom: 'put "hacker" in bio' },
-    { t: 'buttons', a: 'Learn the basics', b: 'Hack Instagram on day one', label: 'Level 0 "hacker"' },
+    { t: 'nope', no: 'Networking basics seekhna', yes: '"Instagram Hacker Pro 2026 (free)" download karna' },
+    { t: 'classic', mood: 'clown', top: 'Kali install kiya', bottom: 'aur khud ko hacker bol diya' },
+    { t: 'buttons', a: 'Basics seekhna', b: 'Seedha Instagram hack karna', label: 'Level 0 "hacker"' },
   ],
   [ // 1 · Copy-Paste Hacker
-    { t: 'expect', exp: 'The hacker in movies', expScreen: 'ACCESS GRANTED', real: 'You in real life', realScreen: '403 FORBIDDEN' },
-    { t: 'brain', rows: ['Understand the command', 'Follow the tutorial', 'Copy-paste the tutorial', 'Comment "sir not working"'] },
-    { t: 'classic', mood: 'clown', top: 'Made the terminal green', bottom: 'still can\'t hack' },
+    { t: 'expect', exp: 'Hollywood wala hacker', expScreen: 'ACCESS GRANTED', real: 'Real life mein tum', realScreen: '403 FORBIDDEN' },
+    { t: 'brain', rows: ['Command samajh ke chalana', 'Tutorial dekh ke chalana', 'Tutorial copy-paste karna', 'Error aaye toh comment: "sir not working"'] },
+    { t: 'classic', mood: 'clown', top: 'Terminal green kar diya', bottom: 'hacking abhi bhi zero' },
   ],
   [ // 2 · Beg Bounty Hunter
-    { t: 'nope', no: 'Finding a real bug', yes: 'Reporting a missing SPF record and asking for a bounty' },
-    { t: 'buttons', a: 'Write a proper report', b: '"Any bounty for this sir?"', label: 'Beg bounty hunter' },
-    { t: 'classic', mood: 'sweat', top: 'Opened Burp Suite', bottom: 'closed Burp Suite' },
+    { t: 'nope', no: 'Asli bug dhoondhna', yes: '"Missing SPF record" report karke bounty maangna' },
+    { t: 'buttons', a: 'Report dhang se likhna', b: '"Sir please bounty do"', label: 'Beg bounty hunter' },
+    { t: 'classic', mood: 'sweat', top: 'Burp Suite khola', bottom: 'aur wahi band kar diya' },
   ],
   [ // 3 · Junior Pentester
-    { t: 'expect', exp: 'Got a shell, root next', expScreen: 'root@target:~#', real: 'Got a shell. Just a shell.', realScreen: 'Permission denied' },
-    { t: 'brain', rows: ['Run Nmap', 'Get a shell', 'Try privesc', 'Panic at the LinPEAS output'] },
-    { t: 'classic', mood: 'cry', top: 'Got the shell', bottom: 'never got root' },
+    { t: 'expect', exp: 'Shell mila, ab root', expScreen: 'root@target:~#', real: 'Shell mila, root nahi', realScreen: 'Permission denied' },
+    { t: 'brain', rows: ['Nmap scan', 'Shell lena', 'Privesc try karna', 'LinPEAS ka output dekh ke ghabra jaana'] },
+    { t: 'classic', mood: 'cry', top: 'Shell mil gaya', bottom: 'root nahi mila' },
   ],
   [ // 4 · Red Teamer
-    { t: 'expect', exp: 'Future Domain Admin', expScreen: 'DOMAIN ADMIN ✓', real: 'Out on the last level', realScreen: 'Access is denied.' },
-    { t: 'classic', mood: 'cry', top: 'So close to Elite', bottom: 'so very not Elite' },
-    { t: 'buttons', a: 'DCSync', b: 'Golden Ticket', label: 'Red teamer, last level' },
+    { t: 'expect', exp: 'Domain Admin banunga', expScreen: 'DOMAIN ADMIN ✓', real: 'Last question pe out', realScreen: 'Access is denied.' },
+    { t: 'classic', mood: 'cry', top: 'Itne paas aake', bottom: 'Elite nahi bane' },
+    { t: 'buttons', a: 'DCSync', b: 'Golden Ticket', label: 'Red teamer, last question pe' },
   ],
   [ // 5 · Elite (won)
-    { t: 'classic', mood: 'cool', top: '15/15 without Google', bottom: 'now go show everyone' },
+    { t: 'classic', mood: 'cool', top: '15/15 bina Google kiye', bottom: 'ab sabko screenshot bhejo' },
     { t: 'brain', rows: ['Script kiddie', 'Pentester', 'Red teamer', '1337 · Cyber Guard verified'] },
-    { t: 'nope', no: 'Running tools you don\'t understand', yes: '15/15 with ego intact' },
+    { t: 'nope', no: 'Bina samjhe tools chalana', yes: '15/15 aur ego intact' },
   ],
 ];
 export const TIMEOUT_ROAST = [
-  { t: 'buttons', a: 'Answer', b: 'Keep thinking', label: 'You, for 15 seconds' },
-  { t: 'classic', mood: 'sweat', top: 'Still thinking', bottom: 'the server got patched' },
+  { t: 'buttons', a: 'Answer dena', b: 'Sochte rehna', label: 'Tum, 15 second se' },
+  { t: 'classic', mood: 'sweat', top: 'Sochte hi reh gaye', bottom: 'hacker itne slow nahi hote' },
 ];
 export const TAB_ROAST = [
-  { t: 'nope', no: 'Answering it yourself', yes: 'Quietly Googling it' },
-  { t: 'classic', mood: 'clown', top: 'Went to ask ChatGPT', bottom: 'got caught' },
+  { t: 'nope', no: 'Khud se answer dena', yes: 'Chupke se Google karna' },
+  { t: 'classic', mood: 'clown', top: 'ChatGPT se poochne gaye', bottom: 'aur pakde gaye' },
 ];
 
 export function memeText(m) {
