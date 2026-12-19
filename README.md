@@ -45,7 +45,7 @@ After launch, check the site at https://securityheaders.com. It should score **A
 
 | What | Where |
 |---|---|
-| Photos | `public/media/`: `anil-suit` (hero), `anil-back` (ending), `raat-wide` and `raat-tall` (desk at night), `course-ethical-hacking` and `course-dark-web` (the Udemy thumbnails). Strip location data from new photos before adding them |
+| Photos | `public/media/`: `anil-suit` (hero), `anil-name` (ending), `raat-wide` and `raat-tall` (desk at night), `course-ethical-hacking` and `course-dark-web` (the Udemy thumbnails). Strip location data from new photos before adding them |
 | Email address | `src/mail.js` (stored reversed so bots can't scrape it; visitors tap to reveal) |
 | Skill Check questions and levels | `TIERS` and `LEVELS` at the top of `src/skillcheck.js` |
 | Skill Check memes | `ROASTS` at the top of `src/memes.js`. Layouts: `nope`, `brain`, `buttons`, `expect`, `classic` (moods `clown`, `sweat`, `cry`, `cool`) |

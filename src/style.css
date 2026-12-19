@@ -289,8 +289,8 @@ h3 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em
 @media (hover: hover) { .chan a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
 .brands-en { margin-top: 24px; max-width: 32em; }
 .back-fig { position: relative; align-self: end; margin-top: 120px; }
-.back-fig img { width: 100%; }
-.dock-back { left: 17%; width: 56%; top: 12%; height: 1px; transform: none; }
+.back-fig img { width: 100%; margin-bottom: -2px; }
+.dock-back { left: 14.500%; width: 58%; top: 15%; height: 1px; transform: none; }
 
 .foot { background: var(--ink); color: var(--grey-inv); padding-block: 32px; font-size: 17px; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 48px; }
