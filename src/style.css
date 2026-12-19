@@ -182,7 +182,8 @@ h3 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em
 .proof-line b { font-weight: 800; color: var(--blue-text); white-space: nowrap; }
 .proof-brands { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px; }
 .proof-brands span { color: var(--grey); }
-.proof-brands b { font-size: 24px; font-weight: 700; }
+.proof-brands a { font-size: 24px; font-weight: 700; color: var(--ink); padding-block: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--blue); text-underline-offset: 6px; }
+@media (hover: hover) { .proof-brands a:hover { color: var(--blue-text); } }
 
 /* ── Courses ───────────────────────────────────────────────────── */
 .courses { padding-bottom: var(--gap); }
