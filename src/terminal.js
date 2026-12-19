@@ -25,7 +25,7 @@ const COMMANDS = {
   <span class="p">youtube</span>    open the channel
   <span class="p">telegram</span>   join the learner community
   <span class="p">socials</span>    every link in one place
-  <span class="p">certs</span>      certifications
+  <span class="p">certs</span>      certification and experience
   <span class="p">contact</span>    WhatsApp and email
   <span class="p">sponsor</span>    work with Cyber Guard
   <span class="p">tools</span>      ask about hacking tools
@@ -34,8 +34,8 @@ const COMMANDS = {
   <span class="p">submit</span>     submit &lt;flag&gt;
   <span class="p">clear</span>      clean the screen`,
   whoami: () => `guest. But you're asking about <span class="w">Anil Kumar Yadav</span>:
-ethical hacker, penetration tester and founder of Cyber Guard.
-CEH · CPENT · PNPT · 20+ pentests · teaches 100K+ learners in Hindi.`,
+founder and security analyst at Cyber Guard.
+CEH · 20+ pentests done · teaches 100K+ learners in Hindi.`,
   courses: () => `<span class="w">[01]</span> Complete Ethical Hacking Course For Beginners in Hindi  <span class="y">★ 4.1</span>
      ${link('https://www.udemy.com/course/complete-ethical-hacking-course-for-beginners-in-hindi/', 'udemy.com/course/complete-ethical-hacking-course-for-beginners-in-hindi')}
 <span class="w">[02]</span> Dark Web Complete Course For Beginners  <span class="y">★ 4.4</span>
@@ -49,10 +49,8 @@ LinkedIn   ${link('https://www.linkedin.com/in/anil-yadav-cg', 'in/anil-yadav-cg
 GitHub     ${link('https://github.com/CyberGuard-Anil', 'CyberGuard-Anil')}
 TryHackMe  ${link('https://tryhackme.com/p/YadivansAnil', 'YadivansAnil')}
 Udemy      ${link('https://www.udemy.com/user/cyber-guard-2/', 'cyber-guard-2')}`,
-  certs: () => `<span class="g">✓</span> Certified Ethical Hacker (CEH), EC-Council, 2022
-<span class="g">✓</span> Certified Penetration Testing Engineer (CPENT), 2022
-<span class="g">✓</span> Practical Network Penetration Tester (PNPT), 2023
-<span class="g">+</span> 20 more`,
+  certs: () => `<span class="g">✓</span> Certified Ethical Hacker (CEH), EC-Council
+<span class="g">✓</span> 20+ pentests done`,
   contact: () => `WhatsApp   ${link(WA, '+91 91180 98437')}
 Email      <a href="${mailHref()}">${mailAddress()}</a>`,
   sponsor: () => `Past partners: <span class="w">PortSwigger · HackerDNA · JOPDF</span>
@@ -70,7 +68,7 @@ Join them, decode, then: <span class="p">submit CG{...}</span>`,
   exit: () => `There is no exit. Only more learning.`,
   date: () => new Date().toString(),
   pwd: () => '/home/guest',
-  hello: () => 'नमस्ते 👋 Type <span class="p">help</span> to begin.',
+  hello: () => 'Hello! Type <span class="p">help</span> to begin.',
   namaste: () => COMMANDS.hello(),
 };
 
@@ -79,12 +77,11 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-export function initShell({ glitch } = {}) {
+export function initShell() {
   const body = document.getElementById('shellBody');
   const out = document.getElementById('shellOut');
   const input = document.getElementById('shellIn');
   if (!body || !input) return;
-  body.setAttribute('data-lenis-prevent', '');
   const history = [];
   let queue = Promise.resolve();
   let hIdx = 0;
@@ -98,7 +95,7 @@ export function initShell({ glitch } = {}) {
   };
 
   print(`<span class="g">Connected to cyberguard.shell</span> (guest session)
-Type <span class="p">help</span> to see what you can do here. There's a flag hidden on this site.
+Type <span class="p">help</span> to see what works here.
 `);
 
   async function run(raw) {
@@ -122,7 +119,6 @@ Type <span class="p">help</span> to see what you can do here. There's a flag hid
       if (!flag) return print('usage: submit CG{...}');
       const ok = (await sha256(flag)) === FLAG_SHA256;
       if (ok) {
-        glitch?.(1.4);
         return print(`<span class="g">
  ███████╗██╗      █████╗  ██████╗
  ██╔════╝██║     ██╔══██╗██╔════╝
@@ -133,7 +129,6 @@ Type <span class="p">help</span> to see what you can do here. There's a flag hid
 You think like a hacker. Screenshot this and tag <span class="w">@nrcyberguard</span>.
 Want to go further? ${link('https://www.udemy.com/course/complete-ethical-hacking-course-for-beginners-in-hindi/', 'Start the full course')}`);
       }
-      glitch?.(0.5);
       return print(`<span class="r">✗ Wrong flag.</span> Close though? Type <span class="p">hint</span>.`);
     }
     const full = own(COMMANDS, cmd.toLowerCase()) || own(COMMANDS, key);

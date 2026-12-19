@@ -9,7 +9,7 @@ const LEVELS = [
   { name: 'Beg Bounty Hunter', tag: 'LVL 2' },
   { name: 'Junior Pentester', tag: 'LVL 3' },
   { name: 'Red Teamer', tag: 'LVL 4' },
-  { name: 'Elite · 1337', tag: 'LVL 5' },
+  { name: 'Elite', tag: 'LVL 5' },
 ];
 
 // Each tier: a pool of questions, 3 are picked at random. Answer index 0 is always correct (shuffled at runtime).
@@ -30,9 +30,9 @@ const TIERS = [
   ],
   [
     { q: 'A search box echoes <script>alert(1)</script> straight back and it runs. You found…', a: ['Reflected XSS', 'Stored XSS', 'CSRF', 'SQL injection'] },
-    { q: 'Changing /api/orders/1001 to /1002 shows someone else\'s order. That is…', a: ['IDOR', 'SSRF', 'XXE', 'Clickjacking'] },
+    { q: 'Changing /api/orders/1001 to /1002 shows someone else’s order. That is…', a: ['IDOR', 'SSRF', 'XXE', 'Clickjacking'] },
     { q: 'Which cookie flag stops JavaScript from reading a cookie?', a: ['HttpOnly', 'Secure', 'SameSite', 'Path'] },
-    { q: 'What does SSRF let an attacker do?', a: ['Make the server send requests where the attacker wants', 'Run JavaScript in a victim\'s browser', 'Crack password hashes', 'Bypass 2FA by default'] },
+    { q: 'What does SSRF let an attacker do?', a: ['Make the server send requests where the attacker wants', 'Run JavaScript in a victim’s browser', 'Crack password hashes', 'Bypass 2FA by default'] },
     { q: '5f4dcc3b5aa765d61d8327deb882cf99 is most likely which hash?', a: ['MD5', 'SHA-256', 'bcrypt', 'SHA-1'] },
   ],
   [
@@ -44,15 +44,15 @@ const TIERS = [
   ],
   [
     { q: 'DCSync needs which rights on the domain?', a: ['Replicating Directory Changes (All)', 'Local admin on any workstation', 'Domain Users', 'Print Operators'] },
-    { q: 'A Golden Ticket is forged with…', a: ['The krbtgt account hash', 'A service account hash', 'The Administrator\'s plaintext password', 'The DC\'s TLS certificate'] },
+    { q: 'A Golden Ticket is forged with…', a: ['The krbtgt account hash', 'A service account hash', 'The Administrator’s plaintext password', 'The DC’s TLS certificate'] },
     { q: 'sudo keeps LD_PRELOAD (env_keep). How do you abuse it?', a: ['Preload your own shared object into a root process', 'Overwrite /etc/shadow directly', 'Run a kernel exploit', 'Add yourself to the sudo group'] },
     { q: 'A server accepts a JWT with "alg": "none". You can…', a: ['Forge tokens with no signature', 'Decrypt its TLS traffic', 'Bypass CORS', 'Read files on the server'] },
     { q: 'How does a stack canary stop a basic buffer overflow?', a: ['The overwrite corrupts it and it is checked before return', 'It makes the stack non-executable', 'It randomises memory addresses', 'It encrypts the return address'] },
   ],
 ];
 
-const TAUNTS = ['Easy one. Don\'t embarrass yourself.', 'Your ego is watching.', 'No Googling. We can tell.', 'Sweating yet?', 'Think. Then click.', 'This one separates the kiddies.'];
-const CORRECT = ['Lucky.', 'Okay, okay.', 'Not bad.', 'Fine. That one was easy.', 'Hmm. Keep going.', 'Clean.'];
+const TAUNTS = ["This one’s easy. Don’t embarrass yourself.", 'No Googling. We can tell.', 'Sweating yet?', 'Think. Then click.', 'A lot of people fall here.'];
+const CORRECT = ['Lucky guess.', 'Fine, fine.', 'Not bad.', 'That was an easy one.', 'Right. Keep going.'];
 
 const QUESTION_TIME = 15;
 const PER_TIER = 3;
@@ -62,7 +62,7 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function initSkillCheck({ getScene }) {
+export function initSkillCheck() {
   const root = document.getElementById('skill');
   if (!root) return;
   const panel = root.querySelector('#skPanel');
@@ -91,17 +91,15 @@ export function initSkillCheck({ getScene }) {
     const b = best();
     panel.innerHTML = `
       <div class="sk-intro">
-        <p class="mono sk-kicker">// ego.exe is running</p>
-        <h3>Everyone's a hacker <br>till the questions start.</h3>
-        <ul class="sk-rules mono">
-          <li><b>5</b> levels · <b>15</b> questions</li>
-          <li><b>1</b> wrong answer = game over</li>
-          <li><b>${QUESTION_TIME}s</b> per question</li>
-          <li>Switch tabs to Google it? <b>Instant fail.</b></li>
+        <h3>Everyone is a hacker until the questions start.</h3>
+        <ul class="sk-rules">
+          <li>One wrong answer and it’s over</li>
+          <li>${QUESTION_TIME} seconds per question</li>
+          <li>Switch tabs and it counts as Googling</li>
         </ul>
-        ${b >= 0 ? `<p class="mono sk-best">Your best: <b>${esc(LEVELS[b].name)}</b></p>` : ''}
+        ${b >= 0 ? `<p class="sk-best">Your best so far: <b>${esc(LEVELS[b].name)}</b></p>` : ''}
         <div class="sk-ctas">
-          <button class="btn btn-primary" data-act="start"><span>I'm not a script kiddie</span><i>→</i></button>
+          <button class="btn btn-ink" data-act="start"><span>Start the quiz</span></button>
         </div>
       </div>`;
   }
@@ -111,7 +109,6 @@ export function initSkillCheck({ getScene }) {
       tiers: TIERS.map((pool) => shuffle(pool).slice(0, PER_TIER)),
       tier: 0, idx: 0, cleared: 0, started: performance.now(), answered: 0,
     };
-    getScene()?.glitch(0.8);
     question();
   }
 
@@ -123,15 +120,15 @@ export function initSkillCheck({ getScene }) {
     const n = run.tier * PER_TIER + run.idx + 1;
     panel.innerHTML = `
       <div class="sk-q">
-        <div class="sk-meta mono">
-          <span>Unlocking ${esc(LEVELS[run.tier + 1].tag)} · ${esc(LEVELS[run.tier + 1].name)}</span>
-          <span>Q ${String(n).padStart(2, '0')} / 15</span>
+        <div class="sk-meta">
+          <span>Next level: ${esc(LEVELS[run.tier + 1].name)}</span>
+          <span>${n} / 15</span>
         </div>
         <div class="sk-timer"><span id="skBar"></span></div>
-        <p class="mono sk-taunt">${esc(pick(TAUNTS))}</p>
+        <p class="sk-taunt">${esc(pick(TAUNTS))}</p>
         <h3 class="sk-question">${esc(q.q)}</h3>
         <div class="sk-opts">
-          ${opts.map((o, i) => `<button class="sk-opt" data-act="answer" data-i="${i}"><span class="mono">${'ABCD'[i]}</span>${esc(o.text)}</button>`).join('')}
+          ${opts.map((o, i) => `<button class="sk-opt" data-act="answer" data-i="${i}"><span>${'ABCD'[i]}</span>${esc(o.text)}</button>`).join('')}
         </div>
       </div>`;
     const bar = panel.querySelector('#skBar');
@@ -173,13 +170,11 @@ export function initSkillCheck({ getScene }) {
 
   function levelUp() {
     setLadder(run.cleared, -1);
-    getScene()?.glitch(0.5);
     const lv = LEVELS[run.cleared];
     panel.innerHTML = `
       <div class="sk-up">
-        <p class="mono sk-kicker">Level cleared</p>
-        <h3>${esc(lv.tag)} unlocked<br><span>${esc(lv.name)}</span></h3>
-        <p class="sk-up-sub">${run.cleared < 3 ? 'Don\'t get cocky. It gets harder.' : 'Okay. Now it gets real.'}</p>
+        <h3>You made ${esc(lv.name)}.</h3>
+        <p>${run.cleared < 3 ? "Don’t celebrate yet. It gets harder." : 'Now the real game starts.'}</p>
       </div>`;
     setTimeout(question, 1500);
   }
@@ -198,32 +193,24 @@ export function initSkillCheck({ getScene }) {
     if (lv > prev) { try { localStorage.setItem(BEST_KEY, String(lv)); } catch (e) { /* storage blocked */ } }
     setLadder(lv, -1);
 
-    const scene = getScene();
-    if (scene && reason !== 'win') {
-      scene.glitch(1.2);
-      scene.state.alert = 1;
-      setTimeout(() => { scene.state.alert = 0; }, 1600);
-    } else scene?.glitch(0.8);
-
-    const why = reason === 'timeout' ? 'Time ran out.'
-      : reason === 'tab' ? 'You left the tab. Googling detected.'
-      : reason === 'win' ? 'All 15 correct. No lives lost.'
+    const why = reason === 'timeout' ? 'Out of time.'
+      : reason === 'tab' ? 'You switched tabs. Caught.'
+      : reason === 'win' ? 'All 15 right.'
       : `Wrong. The answer was “${rightAnswer}”.`;
 
     panel.innerHTML = `
       <div class="sk-result ${reason === 'win' ? 'win' : 'lose'}">
         <div class="sk-rank">
-          <p class="mono sk-kicker">${reason === 'win' ? 'Verified' : 'Rank assigned'}</p>
           <h3>${esc(LEVELS[lv].name)}</h3>
-          <p class="mono sk-why">${esc(why)} · ${run.answered}/15 · ${secs}s</p>
+          <p class="sk-why">${esc(why)} Score ${run.answered}/15 in ${secs} seconds.</p>
         </div>
         <canvas class="sk-meme" width="1080" height="1080" role="img" aria-label="Meme: ${esc(memeText(meme))}"></canvas>
         <div class="sk-ctas">
-          <button class="btn btn-primary" data-act="share"><span>Share your ${reason === 'win' ? 'flex' : 'shame'}</span><i>↗</i></button>
-          <button class="btn btn-ghost" data-act="download"><span>Save meme</span></button>
-          <button class="btn btn-ghost" data-act="start"><span>${reason === 'win' ? 'Run it back' : 'Ego hurt? Retry'}</span></button>
+          <button class="btn btn-ink" data-act="share"><span>Send to friends</span></button>
+          <button class="btn btn-line" data-act="download"><span>Save the meme</span></button>
+          <button class="btn btn-line" data-act="start"><span>Try again</span></button>
         </div>
-        ${reason !== 'win' ? '<a class="sk-fix mono" href="#courses">Fix your skills properly → Cyber Guard courses</a>' : ''}
+        ${reason !== 'win' ? '<a class="sk-fix" href="#start">Want to learn it properly? Start here</a>' : ''}
       </div>`;
     run.result = { lv, meme, reason };
     drawMeme(panel.querySelector('.sk-meme'), meme, LEVELS[lv].name);
@@ -233,10 +220,10 @@ export function initSkillCheck({ getScene }) {
   function shareText() {
     const r = run?.result; if (!r) return '';
     return r.reason === 'win'
-      ? `I cleared all 5 levels of the Cyber Guard Skill Check. Rank: ${LEVELS[r.lv].name} 😎 Think you can? `
-      : `Cyber Guard's Skill Check called me "${LEVELS[r.lv].name}" 💀 Bet you can't beat it: `;
+      ? `I cleared the whole Cyber Guard quiz, 15/15. Can you? `
+      : `The Cyber Guard quiz just called me a "${LEVELS[r.lv].name}". How far can you get? `;
   }
-  const shareUrl = 'https://cyberguardhacker.com/#skill';
+  const shareUrl = 'https://cyberguardhacker.com/#quiz';
 
   async function share() {
     const text = shareText();

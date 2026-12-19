@@ -3,50 +3,50 @@
 // scratch in canvas with an original hooded-hacker character.
 // No photos of real people and nothing downloaded, so no copyright trouble.
 
-const FONT = '"Archivo Variable", Impact, "Arial Black", sans-serif';
+const FONT = '"Anek CG", Impact, "Arial Black", sans-serif';
 const MONO = '"JetBrains Mono Variable", Consolas, monospace';
 
 // ── Roasts. Index = levels cleared. One is picked at random. ───────
 // t: nope | brain | buttons | expect | classic (mood: clown, sweat, cry, cool)
 export const ROASTS = [
   [ // 0 · Script Kiddie
-    { t: 'nope', no: 'Networking basics seekhna', yes: '"Instagram Hacker Pro 2026 (free)" download karna' },
-    { t: 'classic', mood: 'clown', top: 'Kali install kiya', bottom: 'aur khud ko hacker bol diya' },
-    { t: 'buttons', a: 'Basics seekhna', b: 'Seedha Instagram hack karna', label: 'Level 0 "hacker"' },
+    { t: 'nope', no: 'Learning networking basics', yes: 'Downloading "Instagram Hacker Pro 2026 (free)"' },
+    { t: 'classic', mood: 'clown', top: 'Installed Kali', bottom: 'put "hacker" in bio' },
+    { t: 'buttons', a: 'Learn the basics', b: 'Hack Instagram on day one', label: 'Level 0 "hacker"' },
   ],
   [ // 1 · Copy-Paste Hacker
-    { t: 'expect', exp: 'Hollywood wala hacker', expScreen: 'ACCESS GRANTED', real: 'Real life mein tum', realScreen: '403 FORBIDDEN' },
-    { t: 'brain', rows: ['Command samajh ke chalana', 'Tutorial dekh ke chalana', 'Tutorial copy-paste karna', 'Error aaye toh comment: "sir not working"'] },
-    { t: 'classic', mood: 'clown', top: 'Terminal green kar diya', bottom: 'hacking abhi bhi zero' },
+    { t: 'expect', exp: 'The hacker in movies', expScreen: 'ACCESS GRANTED', real: 'You in real life', realScreen: '403 FORBIDDEN' },
+    { t: 'brain', rows: ['Understand the command', 'Follow the tutorial', 'Copy-paste the tutorial', 'Comment "sir not working"'] },
+    { t: 'classic', mood: 'clown', top: 'Made the terminal green', bottom: 'still can\'t hack' },
   ],
   [ // 2 · Beg Bounty Hunter
-    { t: 'nope', no: 'Asli bug dhoondhna', yes: '"Missing SPF record" report karke bounty maangna' },
-    { t: 'buttons', a: 'Report dhang se likhna', b: '"Sir please bounty do"', label: 'Beg bounty hunter' },
-    { t: 'classic', mood: 'sweat', top: 'Burp Suite khola', bottom: 'aur wahi band kar diya' },
+    { t: 'nope', no: 'Finding a real bug', yes: 'Reporting a missing SPF record and asking for a bounty' },
+    { t: 'buttons', a: 'Write a proper report', b: '"Any bounty for this sir?"', label: 'Beg bounty hunter' },
+    { t: 'classic', mood: 'sweat', top: 'Opened Burp Suite', bottom: 'closed Burp Suite' },
   ],
   [ // 3 · Junior Pentester
-    { t: 'expect', exp: 'Shell mila, ab root', expScreen: 'root@target:~#', real: 'Shell mila, root nahi', realScreen: 'Permission denied' },
-    { t: 'brain', rows: ['Nmap scan', 'Shell lena', 'Privesc try karna', 'LinPEAS ka output dekh ke ghabra jaana'] },
-    { t: 'classic', mood: 'cry', top: 'Shell mil gaya', bottom: 'root nahi mila' },
+    { t: 'expect', exp: 'Got a shell, root next', expScreen: 'root@target:~#', real: 'Got a shell. Just a shell.', realScreen: 'Permission denied' },
+    { t: 'brain', rows: ['Run Nmap', 'Get a shell', 'Try privesc', 'Panic at the LinPEAS output'] },
+    { t: 'classic', mood: 'cry', top: 'Got the shell', bottom: 'never got root' },
   ],
   [ // 4 · Red Teamer
-    { t: 'expect', exp: 'Domain Admin banunga', expScreen: 'DOMAIN ADMIN ✓', real: 'Last question pe out', realScreen: 'Access is denied.' },
-    { t: 'classic', mood: 'cry', top: 'Itne paas aake', bottom: 'Elite nahi bane' },
-    { t: 'buttons', a: 'DCSync', b: 'Golden Ticket', label: 'Red teamer, last question pe' },
+    { t: 'expect', exp: 'Future Domain Admin', expScreen: 'DOMAIN ADMIN ✓', real: 'Out on the last level', realScreen: 'Access is denied.' },
+    { t: 'classic', mood: 'cry', top: 'So close to Elite', bottom: 'so very not Elite' },
+    { t: 'buttons', a: 'DCSync', b: 'Golden Ticket', label: 'Red teamer, last level' },
   ],
   [ // 5 · Elite (won)
-    { t: 'classic', mood: 'cool', top: '15/15 bina Google kiye', bottom: 'ab sabko screenshot bhejo' },
+    { t: 'classic', mood: 'cool', top: '15/15 without Google', bottom: 'now go show everyone' },
     { t: 'brain', rows: ['Script kiddie', 'Pentester', 'Red teamer', '1337 · Cyber Guard verified'] },
-    { t: 'nope', no: 'Bina samjhe tools chalana', yes: '15/15 aur ego intact' },
+    { t: 'nope', no: 'Running tools you don\'t understand', yes: '15/15 with ego intact' },
   ],
 ];
 export const TIMEOUT_ROAST = [
-  { t: 'buttons', a: 'Answer dena', b: 'Sochte rehna', label: 'Tum, 15 second se' },
-  { t: 'classic', mood: 'sweat', top: 'Sochte hi reh gaye', bottom: 'hacker itne slow nahi hote' },
+  { t: 'buttons', a: 'Answer', b: 'Keep thinking', label: 'You, for 15 seconds' },
+  { t: 'classic', mood: 'sweat', top: 'Still thinking', bottom: 'the server got patched' },
 ];
 export const TAB_ROAST = [
-  { t: 'nope', no: 'Khud se answer dena', yes: 'Chupke se Google karna' },
-  { t: 'classic', mood: 'clown', top: 'ChatGPT se poochne gaye', bottom: 'aur pakde gaye' },
+  { t: 'nope', no: 'Answering it yourself', yes: 'Quietly Googling it' },
+  { t: 'classic', mood: 'clown', top: 'Went to ask ChatGPT', bottom: 'got caught' },
 ];
 
 export function memeText(m) {
@@ -135,7 +135,7 @@ function hacker(ctx, x, y, size, mood = 'plain') {
   ctx.bezierCurveTo(26, 316, 92, 280, 200, 280); ctx.bezierCurveTo(308, 280, 374, 316, 374, 402);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   // shield badge on the chest
-  ctx.fillStyle = '#4a90d9';
+  ctx.fillStyle = '#4286c5';
   ctx.beginPath(); ctx.moveTo(268, 330); ctx.lineTo(296, 338); ctx.lineTo(294, 362); ctx.quadraticCurveTo(282, 378, 268, 382);
   ctx.quadraticCurveTo(254, 378, 242, 362); ctx.lineTo(240, 338); ctx.closePath(); ctx.fill();
 
@@ -398,7 +398,7 @@ export function drawMeme(c, m, rankName) {
     ctx.restore();
     // footer strip
     ctx.fillStyle = '#05080d'; ctx.fillRect(0, CH, W, F);
-    ctx.fillStyle = '#4a90d9'; ctx.fillRect(0, CH, W, 4);
+    ctx.fillStyle = '#4286c5'; ctx.fillRect(0, CH, W, 4);
     ctx.font = `600 30px ${MONO}`; ctx.textBaseline = 'middle';
     ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
     ctx.fillText(`RANK: ${rankName.toUpperCase()}`, 36, H - 40);

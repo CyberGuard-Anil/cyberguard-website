@@ -1,6 +1,6 @@
 # cyberguardhacker.com
 
-The Cyber Guard website: a single-page 3D site built with Three.js, GSAP and Vite.
+The Cyber Guard website: a single page built with Vite, plus one small Three.js object (the white hat from the logo).
 
 ## Run it on your computer
 
@@ -45,17 +45,18 @@ After launch, check the site at https://securityheaders.com. It should score **A
 
 | What | Where |
 |---|---|
-| Anil's photo | `public/media/anil.jpg` (operator file, 4:5) |
+| Photos | `public/media/`: `anil-suit` (hero), `anil-back` (ending), `raat-wide` and `raat-tall` (desk at night), `course-ethical-hacking` and `course-dark-web` (the Udemy thumbnails). Strip location data from new photos before adding them |
 | Email address | `src/mail.js` (stored reversed so bots can't scrape it; visitors tap to reveal) |
 | Skill Check questions and levels | `TIERS` and `LEVELS` at the top of `src/skillcheck.js` |
 | Skill Check memes | `ROASTS` at the top of `src/memes.js`. Layouts: `nope`, `brain`, `buttons`, `expect`, `classic` (moods `clown`, `sweat`, `cry`, `cool`) |
-| Logo | `public/media/logo-full.jpg` (also drawn as the hero's particle logo) and `public/media/logo.png` |
-| Stats (views, learners) | `index.html`, look for `data-count`. Subscribers update by themselves once `YT_API_KEY` is set. |
+| Logo | drawn as SVG at the top of `index.html` (`#i-logo`, `#i-hat`); `public/media/logo.png` is the browser icon |
+| Stats (views, learners) | `index.html`, section `class="proof"`. Subscribers update by themselves once `YT_API_KEY` is set. |
 | Courses | `index.html`, section `id="courses"`, and the `courses` command in `src/terminal.js` |
-| Kill chain text and terminal output | `STAGES` in `src/main.js` |
+| "Kahan se shuru karun" videos | `PATHS` in `src/main.js` (the phone list is also in `index.html`) |
+| Pentest steps and terminal output | `LAB` in `src/main.js` |
 | Terminal commands | `COMMANDS` in `src/terminal.js` |
-| Colours and fonts | top of `src/style.css` (`:root`) |
-| 3D shapes | `src/scene.js` (`buildLogo`, `buildGlobe`, `buildTunnel`, `buildPortrait` (Anil as a glitch particle portrait behind Courses and Tracks, from `public/media/portrait.jpg`; `buildProfile` and `buildHacker` are unused alternatives), `buildWordmark`) |
+| Colours and fonts | top of `src/style.css` (`:root`). Font: Anek Devanagari (open licence, `src/fonts/OFL-Anek.txt`) |
+| The 3D hat | `src/hat.js`: shape in `crownAt`, `topAt`, `brimAt`; where it sits is set by `.dock-*` in `src/style.css` |
 
 After any edit, run `npm run build` and the `wrangler pages deploy` command again.
 
