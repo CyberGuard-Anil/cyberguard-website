@@ -147,5 +147,6 @@ Want to go further? ${link('https://www.udemy.com/course/complete-ethical-hackin
       else if (m.length > 1) print(m.join('  '));
     }
   });
+  document.querySelectorAll('.shell-keys [data-cmd]').forEach((b) => b.addEventListener('click', () => { queue = queue.then(() => run(b.dataset.cmd)); }));
   body.addEventListener('click', (e) => { if (!e.target.closest('a') && !window.getSelection().toString()) input.focus({ preventScroll: true }); });
 }

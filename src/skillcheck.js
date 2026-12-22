@@ -223,7 +223,7 @@ export function initSkillCheck() {
       ? `I cleared the whole Cyber Guard quiz, 15/15. Can you? `
       : `The Cyber Guard quiz just called me a "${LEVELS[r.lv].name}". How far can you get? `;
   }
-  const shareUrl = 'https://cyberguardhacker.com/#quiz';
+  const shareUrl = location.origin + location.pathname + '#quiz';
 
   async function share() {
     const text = shareText();

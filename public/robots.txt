@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cyberguardhacker.com/sitemap.xml
+Sitemap: https://cyberguard-anil.github.io/cyberguard-website/sitemap.xml

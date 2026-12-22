@@ -143,6 +143,25 @@ if (import.meta.env.VITE_LIVE_SUBS !== 'off') {
   }).catch(() => {});
 }
 
+// ── Newest videos (new.json is written at build time) ───────────────
+fetch(BASE + 'new.json').then((r) => (r.ok ? r.json() : null)).then((list) => {
+  if (!Array.isArray(list) || !list.length) return;
+  const ago = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const when = (d) => {
+    const days = Math.round((Date.parse(d) - Date.now()) / 864e5);
+    return Math.abs(days) < 7 ? ago.format(days, 'day') : Math.abs(days) < 60 ? ago.format(Math.round(days / 7), 'week') : ago.format(Math.round(days / 30), 'month');
+  };
+  $('#freshList').replaceChildren(...list.slice(0, 3).map((v) => {
+    if (!/^[\w-]{11}$/.test(v.id)) return '';
+    const li = document.createElement('li'), a = document.createElement('a'), img = document.createElement('img'), b = document.createElement('b'), s = document.createElement('span');
+    a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener';
+    img.src = BASE + 'media/new/' + v.id + '.jpg'; img.alt = ''; img.loading = 'lazy'; img.width = 480; img.height = 270;
+    b.textContent = String(v.title); s.textContent = when(v.date);
+    a.append(img, b, s); li.append(a); return li;
+  }));
+  $('#fresh').hidden = false;
+}).catch(() => {});
+
 initShell();
 initSkillCheck();
 initMailReveal();

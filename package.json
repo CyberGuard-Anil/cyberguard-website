@@ -4,7 +4,7 @@
   "description": "cyberguardhacker.com: Cyber Guard 3D website",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "vite build",
+    "build": "node scripts/latest.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "type": "module",
