@@ -10,7 +10,7 @@ const FEEDS = [
   'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3QACHI7e7aTDWmM0jwXeHw',
   'https://www.youtube.com/feeds/videos.xml?channel_id=UC3QACHI7e7aTDWmM0jwXeHw',
 ];
-const LIVE = 'https://cyberguard-anil.github.io/cyberguard-website/';
+const LIVE = 'https://cyberguardhacker.com/';
 const OUT = new URL('../public/', import.meta.url);
 const HEADERS = { 'user-agent': 'Mozilla/5.0 (compatible; cyberguard-site-build)' };
 const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" };
