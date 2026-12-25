@@ -385,7 +385,7 @@ h3 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em
 .chan b { font-weight: 700; overflow-wrap: anywhere; text-align: right; }
 @media (hover: hover) { .chan a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
 .brands-en { margin-top: 24px; max-width: 32em; }
-.back-fig { position: relative; align-self: end; margin-top: 120px; }
+.back-fig { position: relative; align-self: end; margin-top: 24px; }
 .back-fig img { width: 100%; margin-bottom: -2px; }
 
 .foot { background: var(--ink); color: var(--grey-inv); padding-block: 32px; font-size: 17px; }
@@ -460,7 +460,7 @@ h3 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em
   .shell { margin-inline: calc(var(--pad) * -1); } .shell-body { padding-inline: var(--pad); font-size: 13.500px; }
   .btn { max-width: 100%; }
   .contact-copy { padding-bottom: 0; }
-  .back-fig { margin: 130px calc(var(--pad) * -1) 0; }
+  .back-fig { margin: 40px calc(var(--pad) * -1) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
