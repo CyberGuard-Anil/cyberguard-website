@@ -467,3 +467,40 @@ h3 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── New Year offer (temporary: remove with src/offer.js after 31 Dec 2026) ── */
+.offer { position: relative; z-index: 31; background: var(--paper); color: var(--ink); padding-block: 48px; } /* above the hat layer, so the flying hat never covers the button */
+.offer[hidden] { display: none; }
+.offer-grid { display: grid; gap: 32px; }
+.offer-label, .offer-ends { font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+.offer-label { color: var(--blue-text); }
+.offer h2 { margin-top: 12px; font-size: clamp(38px, 5.2vw, 76px); line-height: 1.02; text-wrap: balance; }
+.offer h2 b { white-space: nowrap; }
+.offer h2 s { color: var(--grey); font-size: .5em; font-weight: 600; white-space: nowrap; text-decoration-thickness: 3px; }
+.offer-list { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid var(--line); }
+.offer-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 19px; line-height: 1.3; }
+.offer-list span { min-width: 0; }
+.offer-list small { display: block; margin-top: 2px; font-size: 15px; color: var(--grey); }
+.offer-list s { color: var(--grey); white-space: nowrap; }
+.offer-list li > b { color: var(--blue-text); font-weight: 700; white-space: nowrap; }
+.offer-new { margin-left: 6px; padding: 3px 7px 2px; border-radius: 6px; background: var(--blue-text); color: #fff; font-style: normal; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
+.offer-ends { color: var(--grey); }
+.offer-clock { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+.offer-clock span { display: flex; flex-direction: column; align-items: center; min-width: 84px; padding: 12px 8px 10px; border-radius: 14px; background: var(--ink); color: #fff; }
+.offer-clock b { font-size: clamp(44px, 5vw, 64px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.offer-clock small { margin-top: 6px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey-inv); }
+.offer-clock i { padding-top: 12px; font-style: normal; font-weight: 800; font-size: 36px; color: var(--grey); }
+.offer-first { margin-top: 20px; font-weight: 700; font-size: 19px; }
+.offer .btn-xl { margin-top: 14px; width: 100%; justify-content: center; }
+.offer-note { margin-top: 16px; max-width: 30em; font-size: 16px; line-height: 1.45; color: var(--grey); }
+.offer-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 380px) {
+  .offer-clock span { flex: 1; min-width: 0; }
+  .offer-clock b { font-size: 38px; }
+  .offer .btn-xl { padding-inline: 18px; font-size: 21px; }
+}
+@media (min-width: 901px) {
+  .offer { padding-block: 72px; }
+  .offer-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 clamp(40px, 6vw, 96px); align-items: center; }
+  .offer .btn-xl { width: auto; }
+}

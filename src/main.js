@@ -2,6 +2,9 @@ import './style.css';
 import { initShell } from './terminal.js';
 import { initSkillCheck } from './skillcheck.js';
 import { initMailReveal } from './mail.js';
+import { initOffer } from './offer.js';
+
+initOffer(); // before anything measures the page
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
